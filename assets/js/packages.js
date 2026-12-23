@@ -371,7 +371,7 @@ const TERMS = [
   },
   {
     term: 'Final payment',
-    text: 'The remaining 50% is due on the day we deliver your photographs and film.'
+    text: 'The remaining 50% is due on the event day, before we deliver your photographs and film.'
   },
   {
     term: 'Advance payments',
