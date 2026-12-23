@@ -32,8 +32,35 @@
     return lo === hi ? money(lo) : money(lo) + ' – ' + money(hi);
   }
 
-  /* ---- the price index in the hero ---------------------------------------
-     Four rows, four numbers, right-aligned: the whole studio at a glance
+  function whatsapp(message) {
+    return 'https://wa.me/' + D.WHATSAPP + '?text=' + encodeURIComponent(message);
+  }
+
+  /* ---- photographs and reels --------------------------------------------- */
+
+  function renderPhotos(name, rows) {
+    var host = document.querySelector('[data-photos="' + name + '"]');
+    if (!host) return;
+    host.innerHTML = rows.map(function (row) {
+      return '<div class="work__row">' + row.map(function (p) {
+        return '<img' + (p.wide ? ' class="wide" width="1400" height="933"' : ' width="933" height="1400"') +
+          ' src="assets/img/work/' + esc(p.file) + '" alt="' + esc(p.alt) + '" loading="lazy">';
+      }).join('') + '</div>';
+    }).join('');
+  }
+
+  function renderReels() {
+    var host = document.querySelector('[data-reels]');
+    if (!host) return;
+    host.innerHTML = D.REELS.map(function (r) {
+      return '<li><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' +
+        '<span class="reel__pic"><img src="assets/img/reels/' + esc(r.file) + '" alt=""></span>' +
+        '<span class="reel__title">' + esc(r.title) + '</span></a></li>';
+    }).join('');
+  }
+
+  /* ---- the price index above the packages --------------------------------
+     Four rows, four numbers, right-aligned: every group priced at a glance
      before you have read a single package name. */
 
   function renderIndex() {
@@ -78,6 +105,10 @@
             return '<li>' + esc(line) + '</li>';
           }).join('') + '</ul>' +
           (p.note ? '<p class="item__note">' + esc(p.note) + '</p>' : '') +
+          '<a class="item__ask" target="_blank" rel="noopener" aria-label="Book ' + esc(p.name) +
+          ' on WhatsApp" href="' +
+          esc(whatsapp('Hello Visual Story, I would like to book ' + p.name + ' (' + money(p.price) + '). My date is ')) +
+          '">Book this package</a>' +
           '</article>'
         );
       }).join('');
@@ -133,11 +164,24 @@
   /* ---- go ---------------------------------------------------------------- */
 
   function start() {
+    renderPhotos('weddings', D.WEDDINGS);
+    renderPhotos('portraits', D.PORTRAITS);
+    renderReels();
     renderIndex();
     renderCategories();
     renderExperience();
     renderTerms();
     wireNav();
+
+    document.querySelectorAll('[data-whatsapp]').forEach(function (a) {
+      a.href = whatsapp('Hello Visual Story, I would like to ask about a shoot.');
+    });
+
+    /* The masthead is clear over the hero photograph and solid after it. */
+    var top = document.querySelector('.top');
+    function shade() { top.classList.toggle('is-solid', window.scrollY > 40); }
+    window.addEventListener('scroll', shade, { passive: true });
+    shade();
 
     document.querySelectorAll('[data-count]').forEach(function (el) {
       el.textContent = PACKAGES.length;

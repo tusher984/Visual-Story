@@ -1,9 +1,10 @@
 /* ==========================================================================
    VISUAL STORY 2026 — package data
    --------------------------------------------------------------------------
-   THIS IS THE ONLY FILE YOU NEED TO EDIT TO CHANGE PRICES OR PACKAGES.
+   THIS IS THE ONLY FILE YOU NEED TO EDIT TO CHANGE PRICES, PACKAGES, PHOTOS
+   OR REELS.
    index.html reads from here, so one edit updates the package entry, the
-   range beside its group heading and the price index at the top of the page.
+   range beside its group heading and the price index above the packages.
 
    Each package looks like this:
 
@@ -25,9 +26,70 @@
 
 const CURRENCY = '৳'; // ৳ Bengali taka sign
 
+/* CONTACT ------------------------------------------------------------------
+   Country code first, digits only. Every WhatsApp button uses it.         */
+
+const WHATSAPP = '8801521435491';
+
+/* PHOTOS -------------------------------------------------------------------
+   Two galleries: WEDDINGS, then PORTRAITS. Each inner [ ] is one row on a computer.
+   Put the file in assets/img/work/, then add a line here.
+   wide: true is for a landscape (3:2) photo; leave it out for portrait (2:3).
+   Best rows: 1 wide + 2 portrait, or 4 portrait.                          */
+
+const WEDDINGS = [
+  [
+    { file: 'couple-mirrors.jpg', alt: 'Bride and groom framed in a round mirror among smaller mirrors', wide: true },
+    { file: 'couple-silhouette.jpg', alt: 'Silhouette of a bride and groom, foreheads touching' },
+    { file: 'bride-laughing.jpg', alt: 'Bride in red and gold laughing behind her hennaed hand' }
+  ],
+  [
+    { file: 'bride-ring.jpg', alt: 'Bride covering one eye with her hennaed hand' },
+    { file: 'couple-hands.jpg', alt: 'Bride and groom holding hands' },
+    { file: 'bride-lights.jpg', alt: 'Bride in red in front of strings of coloured lights' },
+    { file: 'bride-downcast.jpg', alt: 'Bride in a red veil, eyes lowered' }
+  ],
+  [
+    { file: 'stage-twirl.jpg', alt: 'Woman in a pink lehenga twirling on a red stage' },
+    { file: 'bride-groom-reflection.jpg', alt: 'Bride looking towards the groom, who is reflected in a mirror' },
+    { file: 'nikah-signing.jpg', alt: 'Groom signing the marriage certificate beside the bride', wide: true }
+  ]
+];
+
+const PORTRAITS = [
+  [
+    { file: 'pond.jpg', alt: 'Woman in a red and white saree beside a pond, seen from behind', wide: true },
+    { file: 'brick-wall.jpg', alt: 'Woman in an olive saree leaning on a red brick wall, eyes closed' },
+    { file: 'evening-light.jpg', alt: 'Woman in black against a dark column in golden evening light' }
+  ],
+  [
+    { file: 'half-face.jpg', alt: 'Close portrait of half a face against green leaves' },
+    { file: 'old-steps.jpg', alt: 'Woman in a white and yellow saree seated on old brick steps' },
+    { file: 'green-light.jpg', alt: 'Smiling woman in a red and white saree among bright green leaves' },
+    { file: 'under-the-leaves.jpg', alt: 'Woman in an olive saree standing under hanging leaves' }
+  ],
+  [
+    { file: 'monochrome.jpg', alt: 'Black-and-white portrait, half the face in shadow' },
+    { file: 'through-the-frame.jpg', alt: 'Woman in a white saree seated in a brick arcade, seen through a frame' },
+    { file: 'garden-stair.jpg', alt: 'Woman in a blue saree on a garden stair', wide: true }
+  ]
+];
+
+/* REELS --------------------------------------------------------------------
+   The "Films & reels" strip. Covers live in assets/img/reels/.            */
+
+const REELS = [
+  { file: 'bride.jpg', title: 'A bride in red', url: 'https://www.facebook.com/reel/2962096254102990/' },
+  { file: 'river.jpg', title: 'Last light on the river', url: 'https://www.facebook.com/reel/2167594763767817/' },
+  { file: 'bus.jpg', title: 'The red bus', url: 'https://www.facebook.com/reel/880487921762517/' },
+  { file: 'leaves.jpg', title: 'Through the leaves', url: 'https://www.facebook.com/reel/2322399521847506/' },
+  { file: 'mustard.jpg', title: 'Mustard season', url: 'https://www.facebook.com/reel/1796135004816004/' },
+  { file: 'green-saree.jpg', title: 'Green on brick', url: 'https://www.facebook.com/reel/1857013908585556/' }
+];
+
 /* CATEGORIES ---------------------------------------------------------------
    One section on the website, in this order. `name` is the label used in the
-   price index at the top of the page; it should match the heading that
+   price index above the packages; it should match the heading that
    section carries in index.html.                                          */
 
 const CATEGORIES = [
@@ -143,7 +205,7 @@ const PACKAGES = [
     id: 'super-saver-combo',
     cat: 'cinema',
     name: 'Super saver combo',
-    price: 10500,
+    price: 12000,
     blurb: 'The smallest way to leave the day with both photographs and a film.',
     includes: [
       '1 Senior Photographer',
@@ -156,7 +218,7 @@ const PACKAGES = [
     id: 'regular-combo',
     cat: 'cinema',
     name: 'Regular combo',
-    price: 14500,
+    price: 15000,
     blurb: 'Chief-led photography, with a senior cinematographer on the film.',
     includes: [
       'Chief Photographer',
@@ -170,7 +232,7 @@ const PACKAGES = [
     id: 'regular-combo-plus',
     cat: 'cinema',
     name: 'Regular combo plus',
-    price: 19500,
+    price: 20000,
     blurb: 'Two senior cinematographers, so the film has more than one angle.',
     includes: [
       'Chief Photographer',
@@ -185,7 +247,7 @@ const PACKAGES = [
     id: 'regular-combo-premium',
     cat: 'cinema',
     name: 'Regular combo premium',
-    price: 25000,
+    price: 26000,
     blurb: 'A balanced five-person crew: three on stills, two on film.',
     includes: [
       'Chief Photographer',
@@ -334,5 +396,5 @@ const TERMS = [
 ];
 
 /* Read by index.html through assets/js/site.js. Nothing to edit below. */
-window.VS = { CURRENCY, CATEGORIES, PACKAGES, EXPERIENCE, TERMS };
+window.VS = { CURRENCY, WHATSAPP, WEDDINGS, PORTRAITS, REELS, CATEGORIES, PACKAGES, EXPERIENCE, TERMS };
 
