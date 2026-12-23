@@ -124,9 +124,9 @@ h2 { font-size: clamp(1.9rem, 3.6vw, 2.85rem); }
 .top nav a[aria-current='true'] { text-decoration: underline; }
 
 /* ---- hero ----------------------------------------------------------------
-   One photograph, full screen. It is set wider than the screen and held by its
-   left edge, which moves the bride to the right and leaves the headline the
-   dark side of the picture; the scrim only steadies the foot. */
+   One upright photograph. On a phone it fills the screen; on anything wider it
+   stands at the right at close to its own shape, and its left edge fades into
+   the dark of the page, where the headline sits. */
 
 .hero {
   position: relative;
@@ -140,13 +140,14 @@ h2 { font-size: clamp(1.9rem, 3.6vw, 2.85rem); }
 
 .hero__pic {
   position: absolute;
-  inset: 0;
+  inset: 0 0 auto auto;
   z-index: -2;
-  width: 118%;
-  max-width: none;
+  width: max(56%, 30rem);
   height: 100%;
   object-fit: cover;
-  object-position: 0 8%;
+  object-position: 50% 4%;
+  -webkit-mask-image: linear-gradient(to right, transparent 15%, #000 42%);
+  mask-image: linear-gradient(to right, transparent 15%, #000 42%);
 }
 
 .hero::after {
@@ -154,14 +155,9 @@ h2 { font-size: clamp(1.9rem, 3.6vw, 2.85rem); }
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(to top, var(--room), rgba(11, 12, 13, 0.22) 45%, rgba(11, 12, 13, 0.12));
-}
-
-/* Upright screens have no dark side to spare: centre the bride instead, and let
-   the scrim carry the headline over her saree. */
-@media (max-aspect-ratio: 13/10) {
-  .hero__pic { width: 100%; object-position: 63% 0; }
-  .hero::after { background: linear-gradient(to top, var(--room) 8%, rgba(11, 12, 13, 0.72) 38%, rgba(11, 12, 13, 0.1) 62%, rgba(11, 12, 13, 0.25)); }
+  background:
+    linear-gradient(to bottom, rgba(11, 12, 13, 0.85), rgba(11, 12, 13, 0.6) 5rem, transparent 11rem),
+    linear-gradient(to top, var(--room), transparent 45%);
 }
 
 .hero .wrap { width: 100%; }
@@ -461,6 +457,12 @@ h2 { font-size: clamp(1.9rem, 3.6vw, 2.85rem); }
   html { scroll-padding-top: 0; }
   /* Room for the WhatsApp button, so it never covers the hero's own. */
   .hero { padding-bottom: 5.5rem; }
+  .hero__pic { width: 100%; object-position: 72% 0; -webkit-mask-image: none; mask-image: none; }
+  .hero::after {
+    background:
+      linear-gradient(to bottom, rgba(11, 12, 13, 0.85), rgba(11, 12, 13, 0.6) 6rem, transparent 11rem),
+      linear-gradient(to top, var(--room) 8%, rgba(11, 12, 13, 0.72) 38%, transparent 62%);
+  }
   .top.is-solid { background: none; border-color: transparent; }
   .top nav { width: 100%; margin-left: 0; font-size: 0.9rem; justify-content: space-between; gap: 0.25rem; }
   .work__row { flex-wrap: wrap; }

@@ -44,7 +44,7 @@ const WEDDINGS = [
     { file: 'bride-laughing.jpg', alt: 'Bride in red and gold laughing behind her hennaed hand' }
   ],
   [
-    { file: 'bride-ring.jpg', alt: 'Bride covering one eye with her hennaed hand' },
+    { file: 'bride-pink.jpg', alt: 'Bride in pink with a long braid, hennaed hands folded' },
     { file: 'couple-hands.jpg', alt: 'Bride and groom holding hands' },
     { file: 'bride-lights.jpg', alt: 'Bride in red in front of strings of coloured lights' },
     { file: 'bride-downcast.jpg', alt: 'Bride in a red veil, eyes lowered' }
